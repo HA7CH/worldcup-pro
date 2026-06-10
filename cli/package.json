@@ -1,0 +1,44 @@
+{
+  "name": "@ha7ch/worldcup-pro",
+  "version": "0.1.0",
+  "description": "用 Claude Code 追 2026 世界杯 — 赛程/比分/积分/出线形势，零依赖直连 CLI。个人使用。",
+  "type": "module",
+  "bin": {
+    "worldcup-pro": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "data",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "tsc"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "typescript": "^5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "worldcup",
+    "worldcup-2026",
+    "football",
+    "soccer",
+    "cli",
+    "claude-code",
+    "ha7ch"
+  ],
+  "homepage": "https://github.com/HA7CH/worldcup-pro",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HA7CH/worldcup-pro.git"
+  },
+  "author": "HA7CH"
+}
