@@ -1,6 +1,6 @@
 {
   "name": "@ha7ch/worldcup-pro",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "用 Claude Code 追 2026 世界杯 — 赛程/比分/积分/出线形势，零依赖直连 CLI。个人使用。",
   "type": "module",
   "bin": {

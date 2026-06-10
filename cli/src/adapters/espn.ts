@@ -1,38 +1,9 @@
 // ESPN 公开端点直连 (无 key, slug=fifa.world)。实时比分/赛程/积分。个人使用，零中心缓存。
 // 护栏：可识别 UA、超时、仅读公开端点；非官方、未授权，随时可能失效。
-import { request } from "node:https";
-import { gunzipSync, inflateSync, brotliDecompressSync } from "node:zlib";
 import type { SourceAdapter, FetchResult, Match, Standing, MatchStatus } from "./types.js";
+import { httpsGetJson } from "../http.js";
 import { normalizeTeam, toEspnDate, toYMD, todayYMD, groupLetter, stageForDate, teamMatch } from "../codes.js";
 
-const HOST = "site.api.espn.com";
-const UA = "Mozilla/5.0 (compatible; worldcup-pro/0.1; +personal-use)";
-
-function get(path: string, ms = 12000): Promise<any> {
-  return new Promise((resolve, reject) => {
-    const req = request(
-      { hostname: HOST, path, method: "GET", headers: { "Accept-Encoding": "gzip, deflate, br", "User-Agent": UA, Accept: "application/json" } },
-      (res) => {
-        const chunks: Buffer[] = [];
-        res.on("data", (c: Buffer) => chunks.push(c));
-        res.on("end", () => {
-          try {
-            let buf = Buffer.concat(chunks);
-            const enc = res.headers["content-encoding"];
-            if (enc === "gzip") buf = gunzipSync(buf);
-            else if (enc === "deflate") buf = inflateSync(buf);
-            else if (enc === "br") buf = brotliDecompressSync(buf);
-            const txt = buf.toString("utf8");
-            resolve(txt ? JSON.parse(txt) : null);
-          } catch (e) { reject(e); }
-        });
-      },
-    );
-    req.on("error", reject);
-    req.setTimeout(ms, () => req.destroy(new Error("timeout")));
-    req.end();
-  });
-}
 
 function statusOf(state?: string, name?: string): MatchStatus {
   const s = (state || "").toLowerCase();
@@ -90,12 +61,12 @@ const adapter: SourceAdapter = {
     const now = new Date().toISOString();
     try {
       if (p.want === "standings") {
-        const json = await get("/apis/v2/sports/soccer/fifa.world/standings");
+        const json = await httpsGetJson("site.api.espn.com", "/apis/v2/sports/soccer/fifa.world/standings");
         const standings = toStandings(json);
         return { ok: standings.length > 0, source: "espn", mode: "live", standings, matches: [], note: "ESPN 实时积分榜", fetchedAt: now };
       }
       const ymd = p.date ? toYMD(p.date) : todayYMD();
-      const json = await get(`/apis/site/v2/sports/soccer/fifa.world/scoreboard?dates=${toEspnDate(ymd)}`);
+      const json = await httpsGetJson("site.api.espn.com", `/apis/site/v2/sports/soccer/fifa.world/scoreboard?dates=${toEspnDate(ymd)}`);
       let matches: Match[] = (json.events || []).map((e: any) => toMatch(e, ymd));
       if (p.team) matches = matches.filter((m) => teamMatch(m.home, m.away, p.team));
       if (typeof p.limit === "number") matches = matches.slice(0, p.limit);

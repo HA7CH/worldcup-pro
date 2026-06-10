@@ -15,7 +15,8 @@ const TEAM_ALIASES: Record<string,string> = {
   "Türkiye":"Turkey","Turkiye":"Turkey",
   "Côte d'Ivoire":"Ivory Coast","Cote d'Ivoire":"Ivory Coast",
   "China PR":"China",
-  "Bosnia and Herzegovina":"Bosnia & Herzegovina","Bosnia-Herzegovina":"Bosnia & Herzegovina","Bosnia Herzegovina":"Bosnia & Herzegovina",
+  "Bosnia & Herzegovina":"Bosnia and Herzegovina","Bosnia-Herzegovina":"Bosnia and Herzegovina",
+  "Korea DPR":"North Korea","Korea Republic ":"South Korea",
   "Congo DR":"DR Congo","Democratic Republic of the Congo":"DR Congo","DR Congo (Congo DR)":"DR Congo","Congo-Kinshasa":"DR Congo",
   "Cape Verde Islands":"Cape Verde","Cabo Verde":"Cape Verde",
 };

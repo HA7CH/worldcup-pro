@@ -17,6 +17,8 @@ const DATA: DataRow[] = [
   { name: "积分榜 / 出线形势", source: "本地计算", route: "clean", routeText: "本机·算出来" },
   { name: "实时比分 / 事件 / 首发", source: "ESPN (非官方)", route: "live", routeText: "直连·实时" },
   { name: "赛后比分", source: "TheSportsDB", route: "live", routeText: "直连·备源" },
+  { name: "实力评级 / 交手史", source: "自算 Elo · martj42 (CC0)", route: "clean", routeText: "随包·可再分发" },
+  { name: "赔率 / 隐含胜率", source: "ESPN/DraftKings (非官方)", route: "live", routeText: "直连·赛前" },
   { name: "离线兜底", source: "随包快照 (CC0)", route: "clean", routeText: "永远可用" },
 ];
 
@@ -125,7 +127,11 @@ export default function Home() {
       <pre className="code-block">{`npx @ha7ch/worldcup-pro@latest today                 # 今日赛况
 npx @ha7ch/worldcup-pro@latest schedule --date 2026-06-11
 npx @ha7ch/worldcup-pro@latest standings --group A   # 积分榜
-npx @ha7ch/worldcup-pro@latest team Argentina        # 追某队`}</pre>
+npx @ha7ch/worldcup-pro@latest team Argentina        # 追某队
+npx @ha7ch/worldcup-pro@latest strength              # WC48 实力评级(自算 Elo)
+npx @ha7ch/worldcup-pro@latest h2h Argentina Brazil  # 交手史
+npx @ha7ch/worldcup-pro@latest predict Spain France  # 预测胜平负
+npx @ha7ch/worldcup-pro@latest odds --date 2026-06-11 # 赔率+隐含胜率`}</pre>
 
       {/* Siblings */}
       <p className="section-label">同系列</p>
